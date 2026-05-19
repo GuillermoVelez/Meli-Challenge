@@ -1,0 +1,12 @@
+regla_ioc,threshold,narrativa,kill_chain_stage,attck_id,attck_tecnica
+brute_force,failed_logins > 3,Múltiples fallos de autenticación indican fuerza bruta o credential stuffing automatizado,Exploitation,T1110,Brute Force
+unencrypted_traffic,encryption_used is NaN,Tráfico sin cifrar expone credenciales e información sensible en tránsito; facilita interceptación,Delivery / Command & Control,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol
+exfiltration,network_packet_size > 830 (p95),Paquetes sobre el p95 sugieren transferencia masiva de datos hacia exterior,Actions on Objectives,T1030,Data Transfer Size Limits
+protocol_abuse,protocol_type == ICMP AND network_packet_size > 830,ICMP con payload grande indica tunneling encubierto para evadir firewalls y DPI,Command & Control / Delivery,T1095,Non-Application Layer Protocol
+reconnaissance,login_attempts > 5 (p75),Alto número de intentos de login indica enumeración de cuentas o scanning de credenciales,Reconnaissance,T1087,Account Discovery
+session_hijacking,session_duration > 2312s (p95) OR < 43s (p05),Sesiones anormalmente largas indican C2 persistente; muy cortas sugieren scanning automatizado,Command & Control / Persistence,T1071,Application Layer Protocol
+ip_spoofing,ip_reputation_score < 0.30,"IPs con baja reputación corresponden a botnets, exit nodes TOR o VPS anónimos de ataque",Reconnaissance / Delivery,T1584.005,Botnet
+user_agent_spoofing,"browser_type == ""Unknown""","User-Agent desconocido indica herramienta automatizada (scanner, exploit framework, malware)",Delivery / Weaponization,T1036.012,Browser Fingerprint
+temporal_anomaly,unusual_time_access == 1,Accesos fuera del horario laboral sugieren credenciales comprometidas o insider threat,Actions on Objectives,T1078,Valid Accounts
+credential_attack,failed_logins > 3 AND login_attempts > 5 AND ip_reputation_score < 0.30,Combinación de alta confianza: fuerza bruta desde IP maliciosa conocida,Exploitation,T1110.004,Credential Stuffing
+data_exfiltration,network_packet_size > 830 AND encryption_used is NaN AND session_duration > 2312s,Exfiltración compleja: volumen alto + sin cifrar + sesión larga = máxima exposición de datos,Actions on Objectives,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol

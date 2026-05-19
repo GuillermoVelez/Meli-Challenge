@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+langgraph
+langchain
+xgboost
+scikit-learn
+sqlalchemy
+asyncpg
+psycopg2-binary
+pandas
+numpy
+joblib
+pydantic
+python-dotenv
+openai
+typing_extensions

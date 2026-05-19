@@ -1,0 +1,44 @@
+services:
+
+  db:
+    image: timescale/timescaledb:latest-pg16
+    env_file:
+      - meli_api/.env.db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ids_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:         ["CMD-SHELL", "pg_isready -U ids_user -d ids_db"]
+      interval:     10s
+      timeout:      5s
+      retries:      5
+      start_period: 30s
+
+  api:
+    build:
+      context:    .
+      dockerfile: meli_api/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - meli_api/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4
+    ports:
+      - "5050:80"
+    env_file:
+      - meli_api/.env.db
+    volumes:
+      - ids_pgadmin:/var/lib/pgadmin
+    depends_on:
+      - db
+
+volumes:
+  ids_pgdata:
+  ids_pgadmin:

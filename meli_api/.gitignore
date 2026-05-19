@@ -1,0 +1,8 @@
+.env
+.env.local
+.env.db
+*.pkl
+__pycache__/
+*.pyc
+.venv/
+meli/

@@ -1,0 +1,5 @@
+meli_api/.env.local
+meli_api/.env.db
+meli_api/meli/
+**/__pycache__
+**/*.pyc
