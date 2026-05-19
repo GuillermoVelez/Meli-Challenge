@@ -34,7 +34,7 @@ El sistema combina dos modelos entrenados sobre el dataset de Kaggle:
 
 **Isolation Forest** (detector no supervisado) — aprende cómo se ve el tráfico normal y detecta cualquier desvío significativo, independientemente de si vio ese tipo de ataque antes. Se activa como segunda opinión cuando XGBoost queda en la zona de duda (0.4–0.6).
 
-Ambos modelos están serializados como pipelines de scikit-learn (`.pkl`) que incluyen el preprocesamiento de features. Los detalles completos del entrenamiento, métricas y análisis exploratorio están en `modelo/Modelo.ipynb`.
+Ambos modelos están serializados como pipelines de scikit-learn (`.pkl`) que incluyen el preprocesamiento de features. Los detalles completos del entrenamiento, métricas y análisis exploratorio están en [`modelo/Modelo.ipynb`](https://github.com/GuillermoVelez/Meli-Challenge/blob/master/modelo/Modelo.ipynb).
 
 ---
 
@@ -174,9 +174,9 @@ cd meli_challenge
 
 ### Paso 3 — Crear los archivos de variables de entorno
 
-Estos archivos **no están en el repositorio** porque contienen credenciales. Hay que crearlos manualmente dentro de la carpeta `ids/`.
+Estos archivos **no están en el repositorio** porque contienen credenciales. Hay que crearlos manualmente dentro de la carpeta `meli_api/`.
 
-Crear el archivo `ids/.env` con este contenido (reemplazar `sk-proj-...` con tu key real):
+Crear el archivo `meli_api/.env` con este contenido (reemplazar `sk-proj-...` con tu key real):
 
 ```env
 MODELS_PATH=/app/modelo/artefactos
@@ -185,7 +185,7 @@ OPENAI_API_KEY=sk-proj-...
 DATABASE_URL=postgresql+asyncpg://ids_user:ids_pass@db:5432/ids_db
 ```
 
-Crear el archivo `ids/.env.db` con este contenido (podés cambiar las contraseñas por las que quieras):
+Crear el archivo `meli_api/.env.db` con este contenido (podés cambiar las contraseñas por las que quieras):
 
 ```env
 POSTGRES_USER=ids_user
@@ -193,15 +193,6 @@ POSTGRES_PASSWORD=ids_pass
 POSTGRES_DB=ids_db
 PGADMIN_DEFAULT_EMAIL=admin@ejemplo.com
 PGADMIN_DEFAULT_PASSWORD=tu_password
-```
-
-Opcionalmente, crear `ids/.env.local` solo si vas a correr la API fuera de Docker (desarrollo local):
-
-```env
-MODELS_PATH=../modelo/artefactos
-ARTIFACTS_PATH=../modelo/artefactos
-OPENAI_API_KEY=sk-proj-...
-DATABASE_URL=postgresql+asyncpg://ids_user:ids_pass@localhost:5432/ids_db
 ```
 
 ---
