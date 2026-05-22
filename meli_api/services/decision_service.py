@@ -65,14 +65,6 @@ class DecisionService:
         df = load_artifact("ioc_killchain.csv")
         self._ioc_meta = df.set_index("regla_ioc").to_dict(orient="index")
 
-    def validate_input(self, state: dict) -> bool:
-        return (
-            isinstance(state, dict)
-            and "logs_detected" in state
-            and isinstance(state["logs_detected"], list)
-            and len(state["logs_detected"]) > 0
-        )
-
     def process(self, state: dict) -> dict:
         results = []
 

@@ -9,8 +9,5 @@ class DataQualityAgent(BaseAgent):
     def __init__(self):
         self.service = QualityService()
 
-    def validate_input(self, state: dict) -> bool:
-        return self.service.validate_input(state)
-
     def process(self, state: dict) -> dict:
         return self.service.process(state)

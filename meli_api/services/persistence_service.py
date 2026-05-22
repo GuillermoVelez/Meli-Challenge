@@ -26,13 +26,6 @@ class PersistenceService:
             except Exception as exc:
                 logger.error("Motor de base de datos no inicializado: %s", exc)
 
-    def validate_input(self, state: dict) -> bool:
-        return (
-            isinstance(state, dict)
-            and "logs_report" in state
-            and isinstance(state["logs_report"], list)
-        )
-
     def process(self, state: dict) -> dict:
         if not self._session_factory:
             return {

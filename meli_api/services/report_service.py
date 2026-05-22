@@ -27,14 +27,6 @@ class ReportService:
             )
         self._client = OpenAI(api_key=OPENAI_API_KEY)
 
-    def validate_input(self, state: dict) -> bool:
-        return (
-            isinstance(state, dict)
-            and "logs_final" in state
-            and isinstance(state["logs_final"], list)
-            and len(state["logs_final"]) > 0
-        )
-
     def process(self, state: dict) -> dict:
         records    = state["logs_final"]
         narratives = [None] * len(records)

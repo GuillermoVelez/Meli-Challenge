@@ -41,14 +41,6 @@ class QualityService:
         self._protocols = known_protocols or KNOWN_PROTOCOLS
         self._browsers  = known_browsers  or KNOWN_BROWSERS
 
-    def validate_input(self, state: dict) -> bool:
-        return (
-            isinstance(state, dict)
-            and "logs" in state
-            and isinstance(state["logs"], list)
-            and len(state["logs"]) > 0
-        )
-
     def process(self, state: dict) -> dict:
         df     = pd.DataFrame(state["logs"])
         issues = []

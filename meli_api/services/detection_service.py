@@ -19,14 +19,6 @@ class DetectionService:
         self._xgb = load_model("xgboost_pipeline.pkl")
         self._iso = load_model("isolation_forest_pipeline.pkl")
 
-    def validate_input(self, state: dict) -> bool:
-        return (
-            isinstance(state, dict)
-            and "logs_clean" in state
-            and isinstance(state["logs_clean"], list)
-            and len(state["logs_clean"]) > 0
-        )
-
     def process(self, state: dict) -> dict:
         results = []
 
